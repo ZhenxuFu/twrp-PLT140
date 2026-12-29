@@ -49,13 +49,18 @@ jobs:
 
       - name: repo sync twrp-14.1 minimal manifest
         run: |
+          set -e
           if [ -d /mnt ] && [ "$(df -Pk /mnt | awk 'NR==2{print $4}')" -gt 30000000 ]; then
             SRC=/mnt/twrp
+            sudo mkdir -p "$SRC"
+            sudo chown -R "$(id -u):$(id -g)" "$SRC"
           else
             SRC="$HOME/twrp"
+            mkdir -p "$SRC"
           fi
           echo "SRC=$SRC" >> "$GITHUB_ENV"
-          mkdir -p "$SRC" && cd "$SRC"
+          cd "$SRC"
+          pwd && df -h .
           git config --global user.name "actions"
           git config --global user.email "actions@users.noreply.github.com"
           repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-14.1
