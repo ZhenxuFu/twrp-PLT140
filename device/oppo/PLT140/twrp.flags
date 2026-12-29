@@ -1,0 +1,36 @@
+# TWRP v2 flags for OPPO PLT140
+# <mount point>   flags=...
+
+/system_root            flags=backup=1;display="System";wipe=1;mounttodecrypt=1
+/system_image           flags=backup=1;flashimg=1;display="System Image"
+/vendor_image           flags=backup=1;flashimg=1;display="Vendor Image"
+/product_image          flags=backup=1;flashimg=1;display="Product Image"
+/system_ext_image       flags=backup=1;flashimg=1;display="System_ext Image"
+/odm_image              flags=backup=1;flashimg=1;display="ODM Image"
+/super                  flags=backup=1;flashimg=1;display="Super (super partition)"
+
+/boot                   flags=backup=1;flashimg=1;display="Boot"
+/init_boot              flags=backup=1;flashimg=1;display="Init Boot"
+/vendor_boot            flags=backup=1;flashimg=1;display="Vendor Boot"
+/dtbo                   flags=backup=1;flashimg=1;display="DTBO"
+/vbmeta                 flags=backup=1;flashimg=1;display="VBMeta"
+/vbmeta_system          flags=display="VBMeta System"
+/vbmeta_vendor          flags=display="VBMeta Vendor"
+/bootloader             flags=display="LK (bootloader)"
+/logo                   flags=display="Logo"
+
+/data                   flags=display="Data";backup=1;wipeingui=1;wipeduringfactoryreset=1
+/cache                  flags=display="Cache";wipe=1
+/metadata               flags=display="Metadata";backup=1
+
+/mnt/vendor/persist     flags=display="Persist";backup=1
+/mnt/vendor/nvdata      flags=display="NVData";backup=1
+/mnt/vendor/nvcfg       flags=display="NVCfg";backup=1
+/mnt/vendor/protect_f   flags=display="Protect_F";backup=1
+/mnt/vendor/protect_s   flags=display="Protect_S";backup=1
+/nvram                  flags=display="NVRAM";backup=1
+/proinfo                flags=display="Proinfo"
+/seccfg                 flags=display="SECCFG";backup=1
+
+/external_sd            flags=display="MicroSDCard";storage;wipeingui=1;removable
+/usb_otg                flags=display="USB-OTG";storage;wipeingui=1;removable

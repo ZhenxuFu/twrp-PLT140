@@ -1,0 +1,4 @@
+# Props for recovery (TARGET_SYSTEM_PROP)
+# MT6835 uses Trustonic TEE for KeyMint/gatekeeper (needed for FBE decryption)
+ro.hardware.gatekeeper=trustonic
+ro.hardware.keystore=trustonic
