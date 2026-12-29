@@ -41,6 +41,7 @@ jobs:
 
       - name: Reassemble binaries from parts
         run: |
+          mkdir -p stock
           cat parts/kernel.part.* > device/oppo/PLT140/prebuilt/kernel
           cat parts/vendor_boot_a.img.part.* > stock/vendor_boot_a.img
           chmod +x device/oppo/PLT140/prebuilt/kernel
