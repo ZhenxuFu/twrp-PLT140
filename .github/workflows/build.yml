@@ -25,6 +25,13 @@ jobs:
           echo "== free after cleanup =="; df -h
           echo "== /mnt =="; df -h /mnt || true
 
+      - name: Add 8G swap (avoid OOM kill during soong)
+        run: |
+          if [ -d /mnt ]; then SW=/mnt/swapfile; else SW=/swapfile; fi
+          ( sudo fallocate -l 8G "$SW" || sudo dd if=/dev/zero of="$SW" bs=1M count=8192 ) 2>/dev/null || true
+          if [ -f "$SW" ]; then sudo chmod 600 "$SW"; sudo mkswap "$SW" >/dev/null; sudo swapon "$SW" || true; fi
+          free -h; swapon --show || true
+
       - name: Install build dependencies
         run: |
           sudo apt-get update -y
